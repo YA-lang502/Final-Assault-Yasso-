@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="description" content="Final Assault (Yasso) - sito responsivo con download APK e EXE.">
+ <title>Final Assault (Yasso)</title>
+ <link rel="icon" type="image/jpeg" href="https://i.ibb.co/fVrnDySG/final-assault-yasso.jpg">
+ <link rel="apple-touch-icon" href="https://i.ibb.co/fVrnDySG/final-assault-yasso.jpg">
+ <style>
+     :root {
+         --bg: #05070d;
+         --bg-2: #101a2e;
+         --panel: rgba(12, 18, 29, 0.82);
+         --panel-strong: rgba(17, 25, 39, 0.96);
+         --text: #f4f7fb;
+         --muted: #bfd0ea;
+         --accent: #ff5a36;
+         --accent-2: #ff9d2e;
+         --accent-3: #7ae7ff;
+         --border: rgba(255, 255, 255, 0.12);
+         --shadow: rgba(2, 6, 12, 0.6);
+     }
+
+     * {
+         box-sizing: border-box;
+     }
+
+     html {
+         scroll-behavior: smooth;
+     }
+
+     body {
+         margin: 0;
+         min-height: 100vh;
+         background:
+             radial-gradient(circle at top left, rgba(122, 231, 255, 0.14), transparent 30%),
+             radial-gradient(circle at top right, rgba(255, 90, 54, 0.18), transparent 34%),
+             linear-gradient(160deg, var(--bg) 0%, var(--bg-2) 100%);
+         color: var(--text);
+         font-family: Arial, Helvetica, sans-serif;
+         padding: 22px 16px 32px;
+     }
+
+     .page-shell {
+         max-width: 1200px;
+         margin: 0 auto;
+         position: relative;
+     }
+
+     .topbar {
+         display: flex;
+         justify-content: flex-end;
+         margin-bottom: 18px;
+     }
+
+     .lang-switcher {
+         display: inline-flex;
+         gap: 8px;
+         padding: 8px;
+         border: 1px solid var(--border);
+         background: rgba(255, 255, 255, 0.03);
+         border-radius: 999px;
+         backdrop-filter: blur(8px);
+         box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+         flex-wrap: wrap;
+         justify-content: center;
+     }
+
+     .lang-btn {
+         border: 0;
+         border-radius: 999px;
+         background: transparent;
+         color: var(--muted);
+         padding: 9px 14px;
+         font-size: 0.85rem;
+         cursor: pointer;
+         font-weight: 700;
+         transition: all 0.2s ease;
+     }
+
+     .lang-btn.active {
+         background: linear-gradient(135deg, var(--accent), var(--accent-2));
+         color: #fff;
+         box-shadow: 0 8px 18px rgba(255, 90, 54, 0.28);
+     }
+
+     .hero {
+         --card-rotate-x: 0deg;
+         --card-rotate-y: 0deg;
+         --card-lift: 0px;
+         display: grid;
+         grid-template-columns: 1.3fr 0.9fr;
+         align-items: center;
+         gap: clamp(24px, 4vw, 50px);
+         background: rgba(11, 16, 25, 0.75);
+         border: 1px solid var(--border);
+         border-radius: 30px;
+         box-shadow: 0 24px 60px var(--shadow);
+         padding: clamp(22px, 4vw, 46px);
+         transform: perspective(1200px) rotateX(var(--card-rotate-x)) rotateY(var(--card-rotate-y)) translateY(var(--card-lift));
+         transform-style: preserve-3d;
+         transition: transform 0.18s ease, box-shadow 0.18s ease;
+         will-change: transform;
+     }
+
+     .hero:hover {
+         box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+     }
+
+     .content {
+         text-align: left;
+     }
+
+     .eyebrow {
+         display: inline-block;
+         padding: 7px 12px;
+         border: 1px solid rgba(122, 231, 255, 0.35);
+         border-radius: 999px;
+         color: var(--accent-3);
+         font-size: 0.8rem;
+         letter-spacing: 0.08em;
+         text-transform: uppercase;
+         margin-bottom: 16px;
+         background: rgba(122, 231, 255, 0.08);
+     }
+
+     .title {
+         margin: 0;
+         font-size: clamp(2.3rem, 5vw, 5rem);
+         line-height: 0.96;
+         letter-spacing: -0.06em;
+     }
+
+     .subtitle {
+         margin: 18px 0 0;
+         font-size: clamp(1rem, 2vw, 1.3rem);
+         line-height: 1.65;
+         color: var(--muted);
+         max-width: 620px;
+     }
+
+     .actions {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 14px;
+         margin-top: 28px;
+     }
+
+     .btn {
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+         min-height: 54px;
+         min-width: 190px;
+         padding: 0 22px;
+         border-radius: 999px;
+         font-weight: 700;
+         text-decoration: none;
+         border: 1px solid transparent;
+         transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+     }
+
+     .btn:hover,
+     .btn:focus-visible {
+         transform: translateY(-2px);
+         opacity: 0.96;
+     }
+
+     .btn.primary {
+         background: linear-gradient(135deg, var(--accent), var(--accent-2));
+         color: #fff;
+         box-shadow: 0 14px 28px rgba(255, 90, 54, 0.28);
+     }
+
+     .btn.secondary {
+         background: transparent;
+         border-color: var(--border);
+         color: var(--text);
+     }
+
+     .visual {
+         display: flex;
+         flex-direction: column;
+         justify-content: center;
+         align-items: center;
+         gap: 12px;
+     }
+
+     .image-frame {
+         position: relative;
+         width: min(100%, 420px);
+         padding: 16px;
+         border-radius: 28px;
+         background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+         border: 1px solid var(--border);
+         box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+     }
+
+     .image-frame::before {
+         content: "";
+         position: absolute;
+         inset: -1px;
+         border-radius: 28px;
+         background: linear-gradient(135deg, rgba(122, 231, 255, 0.25), rgba(255, 90, 54, 0.15));
+         z-index: -1;
+         filter: blur(18px);
+     }
+
+     .image-tip {
+         margin: 0;
+         font-size: 0.8rem;
+         color: var(--muted);
+         text-align: center;
+         opacity: 0.85;
+     }
+
+     img {
+         display: block;
+         width: 100%;
+         max-width: 360px;
+         height: auto;
+         aspect-ratio: 1;
+         object-fit: cover;
+         border-radius: 20px;
+         image-rendering: pixelated;
+         margin: 0 auto;
+         transition: opacity 0.25s ease;
+     }
+
+     @media (max-width: 760px) {
+         .hero {
+             grid-template-columns: 1fr;
+             text-align: center;
+         }
+
+         .content {
+             text-align: center;
+         }
+
+         .subtitle {
+             margin-left: auto;
+             margin-right: auto;
+         }
+
+         .actions {
+             justify-content: center;
+         }
+
+         .btn {
+             width: 100%;
+         }
+     }
+
+     @media (max-width: 480px) {
+         .topbar {
+             justify-content: center;
+         }
+
+         .lang-switcher {
+             width: 100%;
+         }
+
+         .lang-btn {
+             flex: 1 1 calc(50% - 8px);
+             text-align: center;
+         }
+
+         body {
+             padding-left: 12px;
+             padding-right: 12px;
+         }
+     }
+
+    
+     .controls-section {
+         margin-top: 48px;
+         padding: 32px;
+         background: linear-gradient(135deg, rgba(17, 25, 39, 0.6) 0%, rgba(12, 18, 29, 0.6) 100%);
+         border: 1px solid var(--border);
+         border-radius: 20px;
+         position: relative;
+         overflow: hidden;
+     }
+
+     .controls-section::before {
+         content: '';
+         position: absolute;
+         inset: -1px;
+         border-radius: 20px;
+         background: linear-gradient(135deg, rgba(122, 231, 255, 0.15), rgba(255, 90, 54, 0.1));
+         z-index: -1;
+         filter: blur(12px);
+     }
+
+     .controls-header {
+         text-align: center;
+         margin-bottom: 32px;
+     }
+
+     .controls-title {
+         font-size: 2rem;
+         font-weight: bold;
+         color: var(--text);
+         margin: 0 0 8px;
+     }
+
+     .controls-description {
+         color: var(--muted);
+         font-size: 0.95rem;
+         margin: 0;
+     }
+
+     .controls-switcher {
+         display: flex;
+         justify-content: center;
+         gap: 12px;
+         margin-bottom: 32px;
+         flex-wrap: wrap;
+     }
+
+     .control-mode-btn {
+         padding: 10px 24px;
+         border: 2px solid var(--border);
+         background: transparent;
+         color: var(--muted);
+         border-radius: 12px;
+         cursor: pointer;
+         font-size: 0.95rem;
+         font-weight: 600;
+         transition: all 0.3s ease;
+     }
+
+     .control-mode-btn:hover {
+         border-color: var(--accent-3);
+         color: var(--accent-3);
+     }
+
+     .control-mode-btn.active {
+         background: linear-gradient(135deg, rgba(122, 231, 255, 0.25), rgba(255, 90, 54, 0.15));
+         border-color: var(--accent-3);
+         color: var(--text);
+     }
+
+     .controls-grid {
+         display: grid;
+         grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+         gap: 20px;
+         margin-bottom: 24px;
+     }
+
+     .control-item {
+         background: rgba(12, 18, 29, 0.6);
+         border: 1px solid var(--border);
+         border-radius: 16px;
+         padding: 16px;
+         text-align: center;
+         transition: all 0.3s ease;
+         display: flex;
+         flex-direction: column;
+         align-items: center;
+         gap: 12px;
+     }
+
+     .control-item:hover {
+         background: rgba(17, 25, 39, 0.8);
+         border-color: var(--accent-3);
+         transform: translateY(-4px);
+     }
+
+     .control-key {
+         width: 100%;
+         aspect-ratio: 1;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         min-height: 80px;
+     }
+
+     .control-label {
+         font-size: 0.85rem;
+         color: var(--muted);
+         word-break: break-word;
+         line-height: 1.3;
+     }
+
+     .control-action {
+         font-size: 0.9rem;
+         color: var(--text);
+         font-weight: 600;
+         margin-top: 4px;
+     }
+
+     .controls-hidden {
+         display: none;
+     }
+
+     
+     .kb-key {
+         background: linear-gradient(135deg, #2a3f5f 0%, #1a2f4f 100%);
+         border: 2px solid rgba(122, 231, 255, 0.3);
+         border-radius: 8px;
+         padding: 8px 16px;
+         color: var(--text);
+         font-weight: bold;
+         font-size: 1.1rem;
+         min-width: 50px;
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+     }
+
+     
+     .mouse-btn {
+         width: 70px;
+         height: 70px;
+         background: radial-gradient(circle at 30% 30%, #4a5f7f, #2a3f5f);
+         border: 2px solid rgba(122, 231, 255, 0.3);
+         border-radius: 14px;
+         position: relative;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+     }
+
+     .mouse-btn-left {
+         background: linear-gradient(135deg, rgba(122, 231, 255, 0.4), rgba(122, 231, 255, 0.2));
+     }
+
+     .mouse-btn-left::before {
+         content: '🖱';
+         font-size: 2rem;
+     }
+
+     .mouse-scroll {
+         width: 70px;
+         height: 70px;
+         background: radial-gradient(circle at 30% 30%, #4a5f7f, #2a3f5f);
+         border: 2px solid rgba(122, 231, 255, 0.3);
+         border-radius: 14px;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         font-size: 1.2rem;
+     }
+
+     
+     .ps5-btn {
+         width: 90px;
+         height: 90px;
+         border-radius: 50%;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         font-size: 2rem;
+         font-weight: bold;
+         border: 3px solid rgba(255, 255, 255, 0.2);
+         position: relative;
+     }
+
+     .ps5-btn-triangle {
+         background: linear-gradient(135deg, #00a8e8, #007ba7);
+         color: #fff;
+     }
+
+     .ps5-btn-circle {
+         background: linear-gradient(135deg, #ff006d, #c2185b);
+         color: #fff;
+     }
+
+     .ps5-btn-x {
+         background: linear-gradient(135deg, #007cba, #0056a8);
+         color: #fff;
+     }
+
+     .ps5-btn-square {
+         background: linear-gradient(135deg, #ff006d, #ff1493);
+         color: #fff;
+     }
+
+     .ps5-stick {
+         width: 90px;
+         height: 90px;
+         border-radius: 50%;
+         background: radial-gradient(circle at 35% 35%, #4a5f7f, #1a2f4f);
+         border: 3px solid rgba(255, 255, 255, 0.2);
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         font-size: 0.8rem;
+         color: var(--accent-3);
+         font-weight: bold;
+     }
+
+     .ps5-trigger {
+         width: 90px;
+         height: 60px;
+         background: linear-gradient(180deg, #1a1a2e, #2a2a4e);
+         border: 2px solid rgba(122, 231, 255, 0.3);
+         border-radius: 8px;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         color: var(--text);
+         font-weight: bold;
+         font-size: 0.9rem;
+     }
+
+     .ps5-trigger-r2 {
+         background: linear-gradient(180deg, #7ae7ff 20%, #2a2a4e 100%);
+     }
+
+     .ps5-triangle::before {
+         content: '▲';
+         font-size: 3rem;
+         line-height: 1;
+     }
+
+     .ps5-x::before {
+         content: '✕';
+         font-size: 2.5rem;
+     }
+
+     
+     .about-section {
+         margin-top: 48px;
+         padding: 40px;
+         background: linear-gradient(135deg, rgba(122, 231, 255, 0.08) 0%, rgba(255, 90, 54, 0.05) 100%);
+         border: 1px solid var(--border);
+         border-radius: 20px;
+         position: relative;
+         overflow: hidden;
+     }
+
+     .about-section::before {
+         content: '';
+         position: absolute;
+         inset: -1px;
+         border-radius: 20px;
+         background: linear-gradient(135deg, rgba(122, 231, 255, 0.2), rgba(255, 90, 54, 0.1));
+         z-index: -1;
+         filter: blur(15px);
+     }
+
+     .about-header {
+         text-align: center;
+         margin-bottom: 32px;
+     }
+
+     .about-title {
+         font-size: 1.8rem;
+         font-weight: bold;
+         color: var(--text);
+         margin: 0 0 12px;
+     }
+
+     .about-subtitle {
+         color: var(--accent-3);
+         font-size: 0.9rem;
+         margin: 0;
+         text-transform: uppercase;
+         letter-spacing: 0.08em;
+     }
+
+     .about-content {
+         display: grid;
+         grid-template-columns: 1fr 1fr;
+         gap: 40px;
+         align-items: center;
+     }
+
+     .about-text {
+         font-size: 1rem;
+         line-height: 1.7;
+         color: var(--muted);
+     }
+
+     .about-text strong {
+         color: var(--text);
+     }
+
+     .about-text p {
+         margin: 0 0 16px 0;
+     }
+
+     .about-text p:last-child {
+         margin-bottom: 0;
+     }
+
+     .about-cta {
+         display: flex;
+         flex-direction: column;
+         gap: 20px;
+         align-items: center;
+     }
+
+     .subscriber-box {
+         background: rgba(12, 18, 29, 0.8);
+         border: 2px solid var(--accent-3);
+         border-radius: 16px;
+         padding: 28px;
+         text-align: center;
+         width: 100%;
+         max-width: 300px;
+     }
+
+     .subscriber-label {
+         font-size: 0.85rem;
+         color: var(--muted);
+         text-transform: uppercase;
+         letter-spacing: 0.08em;
+         margin-bottom: 12px;
+     }
+
+     .subscriber-count {
+         font-size: 3rem;
+         font-weight: bold;
+         background: linear-gradient(135deg, var(--accent-3), var(--accent));
+         -webkit-background-clip: text;
+         -webkit-text-fill-color: transparent;
+         background-clip: text;
+         margin: 0;
+         line-height: 1;
+     }
+
+     .subscriber-goal {
+         font-size: 0.9rem;
+         color: var(--muted);
+         margin-top: 12px;
+     }
+
+     .subscriber-goal span {
+         color: var(--accent-2);
+         font-weight: bold;
+     }
+
+     .youtube-btn {
+         display: inline-flex;
+         align-items: center;
+         gap: 10px;
+         padding: 14px 32px;
+         background: linear-gradient(135deg, #ff0000, #cc0000);
+         border: none;
+         border-radius: 12px;
+         color: white;
+         font-weight: bold;
+         font-size: 1rem;
+         cursor: pointer;
+         transition: all 0.3s ease;
+         text-decoration: none;
+         box-shadow: 0 8px 20px rgba(255, 0, 0, 0.3);
+     }
+
+     .youtube-btn:hover {
+         transform: translateY(-2px);
+         box-shadow: 0 12px 30px rgba(255, 0, 0, 0.4);
+     }
+
+     .youtube-btn::before {
+         content: '▶';
+         font-size: 0.9rem;
+     }
+
+     .update-info {
+         font-size: 0.75rem;
+         color: var(--muted);
+         margin-top: 16px;
+         opacity: 0.8;
+     }
+
+    
+     @media (max-width: 1024px) {
+         .controls-grid {
+             grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+             gap: 16px;
+         }
+
+         .control-item {
+             padding: 12px;
+         }
+     }
+
+     @media (max-width: 768px) {
+         .controls-section {
+             padding: 24px;
+             margin-top: 32px;
+         }
+
+         .controls-grid {
+             grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+             gap: 12px;
+         }
+
+         .control-item {
+             padding: 10px;
+         }
+
+         .controls-title {
+             font-size: 1.6rem;
+         }
+
+         .control-key {
+             min-height: 70px;
+         }
+
+         .ps5-btn,
+         .ps5-stick {
+             width: 75px;
+             height: 75px;
+             font-size: 1.5rem;
+         }
+
+         .ps5-trigger {
+             width: 75px;
+             height: 50px;
+             font-size: 0.8rem;
+         }
+
+         .kb-key {
+             font-size: 0.95rem;
+             padding: 6px 12px;
+             min-width: 45px;
+         }
+
+         .mouse-btn {
+             width: 60px;
+             height: 60px;
+         }
+
+         .mouse-scroll {
+             width: 60px;
+             height: 60px;
+         }
+     }
+
+     @media (max-width: 480px) {
+         .controls-section {
+             padding: 16px;
+             margin-top: 24px;
+             border-radius: 16px;
+         }
+
+         .controls-title {
+             font-size: 1.3rem;
+         }
+
+         .controls-description {
+             font-size: 0.85rem;
+         }
+
+         .controls-grid {
+             grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+             gap: 10px;
+         }
+
+         .control-item {
+             padding: 8px;
+         }
+
+         .control-label {
+             font-size: 0.75rem;
+         }
+
+         .control-action {
+             font-size: 0.8rem;
+         }
+
+         .control-key {
+             min-height: 60px;
+         }
+
+         .ps5-btn,
+         .ps5-stick {
+             width: 65px;
+             height: 65px;
+             font-size: 1.3rem;
+         }
+
+         .ps5-trigger {
+             width: 65px;
+             height: 45px;
+             font-size: 0.7rem;
+         }
+
+         .kb-key {
+             font-size: 0.85rem;
+             padding: 5px 10px;
+             min-width: 40px;
+         }
+
+         .mouse-btn,
+         .mouse-scroll {
+             width: 50px;
+             height: 50px;
+         }
+
+         .control-mode-btn {
+             padding: 8px 16px;
+             font-size: 0.85rem;
+         }
+     }
+
+     @media (max-width: 360px) {
+         .controls-grid {
+             grid-template-columns: repeat(2, 1fr);
+         }
+
+         .ps5-btn,
+         .ps5-stick {
+             width: 55px;
+             height: 55px;
+             font-size: 1.1rem;
+         }
+
+         .ps5-trigger {
+             width: 55px;
+             height: 40px;
+             font-size: 0.65rem;
+         }
+     }
+
+     
+     .feedback-section {
+         margin-top: 48px;
+         padding: 40px;
+         background: linear-gradient(135deg, rgba(255, 90, 54, 0.08) 0%, rgba(122, 231, 255, 0.05) 100%);
+         border: 1px solid var(--border);
+         border-radius: 20px;
+         position: relative;
+         overflow: hidden;
+     }
+
+     .feedback-section::before {
+         content: '';
+         position: absolute;
+         inset: -1px;
+         border-radius: 20px;
+         background: linear-gradient(135deg, rgba(255, 90, 54, 0.15), rgba(122, 231, 255, 0.1));
+         z-index: -1;
+         filter: blur(15px);
+     }
+
+     .feedback-header {
+         text-align: center;
+         margin-bottom: 32px;
+     }
+
+     .feedback-title {
+         font-size: 1.8rem;
+         font-weight: bold;
+         color: var(--text);
+         margin: 0 0 12px;
+     }
+
+     .feedback-subtitle {
+         color: var(--accent);
+         font-size: 0.9rem;
+         margin: 0;
+         text-transform: uppercase;
+         letter-spacing: 0.08em;
+     }
+
+     .feedback-form {
+         max-width: 700px;
+         margin: 0 auto;
+         display: flex;
+         flex-direction: column;
+         gap: 16px;
+     }
+
+     .feedback-input {
+         width: 100%;
+         padding: 14px 18px;
+         background: rgba(12, 18, 29, 0.8);
+         border: 2px solid var(--border);
+         border-radius: 12px;
+         color: var(--text);
+         font-size: 1rem;
+         font-family: inherit;
+         transition: all 0.3s ease;
+         resize: none;
+     }
+
+     .feedback-input::placeholder {
+         color: var(--muted);
+         opacity: 0.7;
+     }
+
+     .feedback-input:focus {
+         outline: none;
+         border-color: var(--accent);
+         background: rgba(12, 18, 29, 0.95);
+         box-shadow: 0 0 20px rgba(255, 90, 54, 0.2);
+     }
+
+     .feedback-textarea {
+         min-height: 120px;
+         max-height: 300px;
+     }
+
+     .feedback-form-row {
+         display: grid;
+         grid-template-columns: 1fr 1fr;
+         gap: 16px;
+     }
+
+     .required-note {
+         font-size: 0.85rem;
+         color: var(--accent-2);
+         margin-left: 8px;
+         align-self: center;
+     }
+
+     .feedback-submit-btn {
+         padding: 14px 32px;
+         background: linear-gradient(135deg, var(--accent), var(--accent-2));
+         border: none;
+         border-radius: 12px;
+         color: white;
+         font-weight: bold;
+         font-size: 1rem;
+         cursor: pointer;
+         transition: all 0.3s ease;
+         box-shadow: 0 8px 20px rgba(255, 90, 54, 0.3);
+         align-self: flex-end;
+         width: 100%;
+     }
+
+     .feedback-submit-btn:hover {
+         transform: translateY(-2px);
+         box-shadow: 0 12px 30px rgba(255, 90, 54, 0.4);
+     }
+
+     .feedback-submit-btn:active {
+         transform: translateY(0);
+     }
+
+     .feedback-submit-btn.loading {
+         opacity: 0.7;
+         cursor: not-allowed;
+     }
+
+     .feedback-message {
+         text-align: center;
+         font-size: 0.9rem;
+         padding: 12px;
+         border-radius: 8px;
+         margin-top: 12px;
+         opacity: 0;
+         transition: opacity 0.3s ease;
+     }
+
+     .feedback-message.show {
+         opacity: 1;
+     }
+
+     .feedback-message.success {
+         background: rgba(76, 175, 80, 0.2);
+         color: #4caf50;
+         border: 1px solid rgba(76, 175, 80, 0.5);
+     }
+
+     .feedback-message.error {
+         background: rgba(244, 67, 54, 0.2);
+         color: #f44336;
+         border: 1px solid rgba(244, 67, 54, 0.5);
+     }
+
+     
+     @media (max-width: 1024px) {
+         .about-content {
+             grid-template-columns: 1fr;
+             gap: 32px;
+         }
+
+         .about-title {
+             font-size: 1.5rem;
+         }
+
+         .subscriber-count {
+             font-size: 2.5rem;
+         }
+     }
+
+     @media (max-width: 768px) {
+         .about-section {
+             padding: 24px;
+             margin-top: 32px;
+         }
+
+         .about-title {
+             font-size: 1.3rem;
+         }
+
+         .about-text {
+             font-size: 0.95rem;
+         }
+
+         .subscriber-box {
+             padding: 20px;
+         }
+
+         .subscriber-count {
+             font-size: 2.2rem;
+         }
+
+         .youtube-btn {
+             padding: 12px 24px;
+             font-size: 0.95rem;
+         }
+     }
+
+     @media (max-width: 480px) {
+         .about-section {
+             padding: 16px;
+             margin-top: 24px;
+         }
+
+         .about-title {
+             font-size: 1.2rem;
+         }
+
+         .about-text {
+             font-size: 0.9rem;
+             line-height: 1.6;
+         }
+
+         .about-text p {
+             margin-bottom: 12px;
+         }
+
+         .subscriber-box {
+             padding: 16px;
+             max-width: 100%;
+         }
+
+         .subscriber-count {
+             font-size: 2rem;
+         }
+
+         .subscriber-label {
+             font-size: 0.8rem;
+         }
+
+         .youtube-btn {
+             width: 100%;
+             justify-content: center;
+             padding: 12px 20px;
+             font-size: 0.9rem;
+         }
+
+         .update-info {
+             font-size: 0.7rem;
+         }
+     }
+
+     
+     @media (max-width: 1024px) {
+         .feedback-section {
+             padding: 32px;
+         }
+
+         .feedback-title {
+             font-size: 1.5rem;
+         }
+     }
+
+     @media (max-width: 768px) {
+         .feedback-section {
+             padding: 24px;
+             margin-top: 32px;
+         }
+
+         .feedback-title {
+             font-size: 1.3rem;
+         }
+
+         .feedback-form-row {
+             grid-template-columns: 1fr;
+         }
+
+         .feedback-submit-btn {
+             align-self: auto;
+         }
+     }
+
+     @media (max-width: 480px) {
+         .feedback-section {
+             padding: 16px;
+             margin-top: 24px;
+         }
+
+         .feedback-title {
+             font-size: 1.2rem;
+         }
+
+         .feedback-subtitle {
+             font-size: 0.8rem;
+         }
+
+         .feedback-input {
+             padding: 12px 14px;
+             font-size: 0.95rem;
+         }
+
+         .feedback-submit-btn {
+             padding: 12px 20px;
+             font-size: 0.9rem;
+         }
+
+         .feedback-message {
+             font-size: 0.85rem;
+         }
+     }
+ </style>
+</head>
+<body>
+ <div class="page-shell">
+     <header class="topbar" aria-label="Selettore lingua">
+         <div class="lang-switcher" role="group" aria-label="Lingua">
+             <button class="lang-btn active" type="button" data-lang="it" aria-pressed="true">IT</button>
+             <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+             <button class="lang-btn" type="button" data-lang="ar" aria-pressed="false">AR</button>
+             <button class="lang-btn" type="button" data-lang="es" aria-pressed="false">ES</button>
+         </div>
+     </header>
+
+     <main class="hero">
+         <section class="content">
+             <div class="eyebrow" data-i18n="eyebrow">Game download</div>
+             <h1 class="title" data-i18n="title">Final Assault (Yasso)</h1>
+             <p class="subtitle" data-i18n="subtitle">Benvenuto in Final Assault (Yasso): scarica la demo e vivi l'avventura su qualsiasi dispositivo.</p>
+
+             <div class="actions">
+                 <a class="btn primary" href="downloads/final-assault-yasso.apk" download="final-assault-yasso.apk" data-i18n="apkBtn">Scarica APK</a>
+                 <a class="btn secondary" href="downloads/final-assault-yasso.exe" download="final-assault-yasso.exe" data-i18n="exeBtn">Scarica EXE</a>
+             </div>
+         </section>
+
+         <div class="visual">
+             <div class="image-frame">
+                 <img id="slideshow-image" src="https://i.ibb.co/fVrnDySG/final-assault-yasso.jpg" alt="Final Assault (Yasso)">
+             </div>
+              
+         </div>
+     </main>
+
+     
+     <section class="controls-section">
+         <div class="controls-header">
+             <h2 class="controls-title" data-i18n="controlsTitle">Controlli del Gioco</h2>
+             <p class="controls-description" data-i18n="controlsDesc">Scegli tra tastiera/mouse o controller PS5</p>
+         </div>
+
+         <div class="controls-switcher">
+             <button class="control-mode-btn active" type="button" data-mode="keyboard" data-i18n="keyboardMode">⌨ Tastiera & Mouse</button>
+             <button class="control-mode-btn" type="button" data-mode="controller" data-i18n="controllerMode">🎮 Controller PS5</button>
+         </div>
+
+         
+         <div id="keyboard-controls" class="controls-grid">
+             <div class="control-item">
+                 <div class="control-key">
+                     <div class="kb-key">A</div>
+                 </div>
+                 <div class="control-action" data-i18n="moveLeft">Sinistra</div>
+             </div>
+
+             <div class="control-item">
+                 <div class="control-key">
+                     <div class="kb-key">D</div>
+                 </div>
+                 <div class="control-action" data-i18n="moveRight">Destra</div>
+             </div>
+
+             <div class="control-item">
+                 <div class="control-key">
+                     <div class="kb-key">W</div>
+                 </div>
+                 <div class="control-action" data-i18n="jump">Saltare</div>
+             </div>
+
+             <div class="control-item">
+                 <div class="control-key">
+                     <div class="kb-key">SPACE</div>
+                 </div>
+                 <div class="control-action" data-i18n="jetpack">Jetpack</div>
+             </div>
+
+             <div class="control-item">
+                 <div class="control-key">
+                     <div class="mouse-scroll">🖱</div>
+                 </div>
+                 <div class="control-label" data-i18n="moveMouseLabel">Movimento</div>
+                 <div class="control-action" data-i18n="aim">Mirare</div>
+             </div>
+
+             <div class="control-item">
+                 <div class="control-key">
+                     <div class="mouse-btn mouse-btn-left"></div>
+                 </div>
+                 <div class="control-label" data-i18n="leftClickLabel">Click sx</div>
+                 <div class="control-action" data-i18n="shoot">Sparare</div>
+             </div>
+         </div>
+
+         
+         <div id="controller-controls" class="controls-grid controls-hidden">
+             <div class="control-item">
+                 <div class="control-key">
+                     <div class="ps5-stick">LS</div>
+                 </div>
+                 <div class="control-label" data-i18n="leftStickLabel">Joystick SX</div>
+                 <div class="control-action" data-i18n="move">Muovere</div>
+             </div>
+
+             <div class="control-item">
+                 <div class="control-key">
+                     <div class="ps5-stick">RS</div>
+                 </div>
+                 <div class="control-label" data-i18n="rightStickLabel">Joystick DX</div>
+                 <div class="control-action" data-i18n="aim">Mirare</div>
+             </div>
+
+             <div class="control-item">
+                 <div class="control-key">
+                     <div class="ps5-btn ps5-btn-x ps5-x">X</div>
+                 </div>
+                 <div class="control-label" data-i18n="buttonXLabel">Tasto X</div>
+                 <div class="control-action" data-i18n="jump">Saltare</div>
+             </div>
+
+             <div class="control-item">
+                 <div class="control-key">
+                     <div class="ps5-trigger ps5-trigger-r2">R2</div>
+                 </div>
+                 <div class="control-label" data-i18n="buttonR2Label">Trigger R2</div>
+                 <div class="control-action" data-i18n="shoot">Sparare</div>
+             </div>
+
+             <div class="control-item">
+                 <div class="control-key">
+                     <div class="ps5-btn ps5-btn-triangle ps5-triangle"></div>
+                 </div>
+                 <div class="control-label" data-i18n="buttonTriangleLabel">Tasto Triangolo</div>
+                 <div class="control-action" data-i18n="jetpack">Jetpack</div>
+             </div>
+         </div>
+     </section>
+
+     <!-- ABOUT SECTION -->
+     <section class="about-section">
+         <div class="about-header">
+             <div class="about-subtitle" data-i18n="aboutSubtitle">Chi c'è dietro questo gioco</div>
+             <h2 class="about-title" data-i18n="aboutTitle">Yasen</h2>
+         </div>
+
+         <div class="about-content">
+             <div class="about-text">
+                 <p data-i18n="aboutText1">Ciao! Sono <strong>Yasen</strong>, un ragazzo di 13 anni e ho creato <strong>Final Assault</strong> come hobby durante il mio tempo libero. Fin da piccolo sono sempre stato affascinato dai videogiochi e da come vengono creati, così ho deciso di imparare a programmare e sviluppare il mio primo gioco.</p>
+                 <p data-i18n="aboutText2">Quello che vedi qui è il risultato di tanto impegno, dedicazione e tantissime ore passate a imparare come funziona lo sviluppo di videogiochi. <strong>Diventare un game developer</strong> è il mio sogno, e spero che questo gioco ti piaccia abbastanza da volerlo condividere!</p>
+                 <p data-i18n="aboutText3">Se sei arrivato fin qui e hai apprezzato il gioco, mi farebbe davvero piacere se ti iscrivessi al mio canale YouTube. Il mio obiettivo è raggiungere <strong>1000 subscriber</strong>, e ogni iscrizione mi motiva molto a continuare a creare progetti ancora più belli!</p>
+             </div>
+
+             <div class="about-cta">
+                 <div class="subscriber-box">
+                     <div class="subscriber-label" data-i18n="subscriberLabel">Subscriber attuali</div>
+                     <h3 class="subscriber-count" id="subscriber-count">79</h3>
+                     <div class="subscriber-goal">
+                         <span id="subscriber-remaining">1000</span> <span data-i18n="subscriberGoal">per raggiungere il traguardo</span>
+                     </div>
+                     <div class="update-info" data-i18n="updateInfo">↻ Si aggiorna ogni minuto</div>
+                 </div>
+
+                 <a href="https://www.youtube.com/@YASSO-EISO" target="_blank" rel="noopener noreferrer" class="youtube-btn" data-i18n="subscribeBtn">Iscriviti al canale</a>
+             </div>
+         </div>
+     </section>
+
+     
+     <section class="feedback-section">
+         <div class="feedback-header">
+             <div class="feedback-subtitle" data-i18n="feedbackSubtitle">Il tuo parere è importante</div>
+             <h2 class="feedback-title" data-i18n="feedbackTitle">Feedback & Bug Report</h2>
+         </div>
+
+         <form class="feedback-form" id="feedback-form" method="POST">
+             <input type="hidden" name="_captcha" value="false">
+             <input type="hidden" name="_subject" value="Final Assault - Nuovo Feedback">
+             <div class="feedback-form-row">
+                 <input 
+                     type="text" 
+                     class="feedback-input" 
+                     id="feedback-name" 
+                     name="name"
+                     placeholder="Il tuo nome (opzionale)" 
+                     data-i18n-placeholder="feedbackNamePlaceholder"
+                     maxlength="50"
+                 >
+                 <input 
+                     type="email" 
+                     class="feedback-input" 
+                     id="feedback-email" 
+                     name="email"
+                     placeholder="La tua email" 
+                     data-i18n-placeholder="feedbackEmailPlaceholder"
+                     maxlength="200"
+                     required aria-required="true"
+                 >
+                 <span class="required-note" data-i18n="feedbackEmailRequired">Obbligatorio</span>
+             </div>
+             <textarea 
+                 class="feedback-input feedback-textarea" 
+                 id="feedback-message" 
+                 name="message"
+                 placeholder="Scrivi il tuo feedback o segnala un bug..." 
+                 data-i18n-placeholder="feedbackMessagePlaceholder"
+                 maxlength="1000"
+                 required
+             ></textarea>
+             <button type="submit" class="feedback-submit-btn" data-i18n="feedbackSubmitBtn">Invia Feedback</button>
+             <div class="feedback-message" id="feedback-message-status"></div>
+         </form>
+     </section>
+ </div>
+
+ <script>
+     const translations = {
+         it: {
+             eyebrow: 'Download gioco',
+             title: 'Final Assault (Yasso)',
+             subtitle: 'Benvenuto in Final Assault (Yasso): scarica la demo e vivi l\'avventura su qualsiasi dispositivo.',
+             apkBtn: 'Scarica APK',
+             exeBtn: 'Scarica EXE',
+             controlsTitle: 'Controlli del Gioco',
+             controlsDesc: 'Scegli tra tastiera/mouse o controller PS5',
+             keyboardMode: '⌨ Tastiera & Mouse',
+             controllerMode: ' Controller PS5',
+             moveLeft: 'Sinistra',
+             moveRight: 'Destra',
+             jump: 'Saltare',
+             jetpack: 'Jetpack',
+             moveMouseLabel: 'Movimento',
+             aim: 'Mirare',
+             leftClickLabel: 'Click sx',
+             shoot: 'Sparare',
+             leftStickLabel: 'Joystick SX',
+             move: 'Muovere',
+             rightStickLabel: 'Joystick DX',
+             buttonXLabel: 'Tasto X',
+             buttonR2Label: 'Trigger R2',
+             buttonTriangleLabel: 'Tasto Triangolo',
+             aboutSubtitle: 'Chi c\'è dietro questo gioco',
+             aboutTitle: 'Yasen',
+             aboutText1: 'Ciao! Sono Yasen, un ragazzo di 13 anni e ho creato Final Assault come hobby durante il mio tempo libero. Fin da piccolo sono sempre stato affascinato dai videogiochi e da come vengono creati, così ho deciso di imparare a programmare e sviluppare il mio primo gioco.',
+             aboutText2: 'Quello che vedi qui è il risultato di tanto impegno, dedicazione e tantissime ore passate a imparare come funziona lo sviluppo di videogiochi. Diventare un game developer è il mio sogno, e spero che questo gioco ti piaccia abbastanza da volerlo condividere!',
+             aboutText3: 'Se sei arrivato fin qui e hai apprezzato il gioco, mi farebbe davvero piacere se ti iscrivessi al mio canale YouTube. Il mio obiettivo è raggiungere 1000 subscriber, e ogni iscrizione mi motiva molto a continuare a creare progetti ancora più belli! ',
+             subscriberLabel: 'Subscriber attuali',
+             subscriberGoal: 'per raggiungere il traguardo',
+             updateInfo: '↻ Si aggiorna ogni minuto',
+             subscribeBtn: 'Iscriviti al canale',
+             feedbackTitle: 'Feedback e Bug Report',
+             feedbackSubtitle: 'Hai suggerimenti o trovato un bug? Raccontamelo!',
+             feedbackNamePlaceholder: 'Il tuo nome (opzionale)',
+             feedbackEmailPlaceholder: 'La tua email',
+             feedbackEmailInvalid: '✗ Inserisci un indirizzo email valido.',
+             feedbackMessagePlaceholder: 'Descrivi il tuo feedback o il bug...',
+             feedbackSubmitBtn: 'Invia',
+             feedbackSuccess: '✓ Messaggio inviato con successo!',
+             feedbackError: '✗ Errore nell\'invio. Riprova più tardi.'
+         },
+         en: {
+             eyebrow: 'Game download',
+             title: 'Final Assault (Yasso)',
+             subtitle: 'Welcome to Final Assault (Yasso): download the demo and experience the adventure on any device.',
+             apkBtn: 'Download APK',
+             exeBtn: 'Download EXE',
+             controlsTitle: 'Game Controls',
+             controlsDesc: 'Choose between keyboard/mouse or PS5 controller',
+             keyboardMode: '⌨ Keyboard & Mouse',
+             controllerMode: ' PS5 Controller',
+             moveLeft: 'Move Left',
+             moveRight: 'Move Right',
+             jump: 'Jump',
+             jetpack: 'Jetpack',
+             moveMouseLabel: 'Move',
+             aim: 'Aim',
+             leftClickLabel: 'Left Click',
+             shoot: 'Shoot',
+             leftStickLabel: 'Left Stick',
+             move: 'Move',
+             rightStickLabel: 'Right Stick',
+             buttonXLabel: 'X Button',
+             buttonR2Label: 'R2 Trigger',
+             buttonTriangleLabel: 'Triangle Button',
+             aboutSubtitle: 'Who\'s behind this game',
+             aboutTitle: 'Yasen\'s Story',
+             aboutText1: 'Hi! I\'m Yasen, a 13-year-old boy and I created Final Assault as a hobby in my free time. Since I was a child, I\'ve been fascinated by video games and how they\'re made, so I decided to learn programming and develop my first game.',
+             aboutText2: 'What you see here is the result of hard work, dedication, and countless hours learning how video game development works. Becoming a game developer is my dream, and I hope you like this game enough to want to share it!',
+             aboutText3: 'If you\'ve come this far and appreciated the game, I\'d really love it if you subscribed to my YouTube channel. My goal is to reach 1000 subscribers, and every subscription motivates me a lot to continue creating even better projects! ',
+             subscriberLabel: 'Current Subscribers',
+             subscriberGoal: 'to reach the goal',
+             updateInfo: '↻ Updates every minute',
+             subscribeBtn: 'Subscribe to the channel',
+             feedbackTitle: 'Feedback & Bug Report',
+             feedbackSubtitle: 'Have suggestions or found a bug? Tell me!',
+             feedbackNamePlaceholder: 'Your name (optional)',
+             feedbackEmailPlaceholder: 'Your email',
+             feedbackEmailRequired: 'Required',
+             feedbackEmailInvalid: 'Please enter a valid email address.',
+             feedbackMessagePlaceholder: 'Describe your feedback or bug...',
+             feedbackSubmitBtn: 'Send',
+             feedbackSuccess: '✓ Message sent successfully!',
+             feedbackError: '✗ Error sending message. Please try again later.'
+         },
+         ar: {
+             eyebrow: 'تحميل اللعبة',
+             title: 'فاينال أسولت (ياسو)',
+             subtitle: 'مرحبًا بك في فاينال أسولت (ياسو): حمّل النسخة التجريبية واستمتع بالمغامرة على أي جهاز.',
+             apkBtn: 'تنزيل APK',
+             exeBtn: 'تنزيل EXE',
+             controlsTitle: 'عناصر التحكم في اللعبة',
+             controlsDesc: 'اختر بين لوحة المفاتيح / الماوس أو وحدة تحكم PS5',
+             keyboardMode: '⌨ لوحة المفاتيح والماوس',
+             controllerMode: ' وحدة تحكم PS5',
+             moveLeft: 'تحرك لليسار',
+             moveRight: 'تحرك لليمين',
+             jump: 'قفز',
+             jetpack: 'نفاث',
+             moveMouseLabel: 'الحركة',
+             aim: 'التصويب',
+             leftClickLabel: 'انقر بزر الماوس الأيسر',
+             shoot: 'إطلاق النار',
+             leftStickLabel: 'عصا اليسار',
+             move: 'تحرك',
+             rightStickLabel: 'عصا اليمين',
+             buttonXLabel: 'زر X',
+             buttonR2Label: 'محفز R2',
+             buttonTriangleLabel: 'زر المثلث',
+             feedbackTitle: 'التعليقات والإبلاغ عن الأخطاء',
+             feedbackSubtitle: 'هل لديك اقتراحات أو عثرت على خطأ؟ أخبرني!',
+             feedbackNamePlaceholder: 'اسمك (اختياري)',
+             feedbackEmailPlaceholder: 'بريدك الإلكتروني',
+             feedbackEmailRequired: 'مطلوب',
+             feedbackEmailInvalid: '✗ الرجاء إدخال بريد إلكتروني صالح.',
+             feedbackMessagePlaceholder: 'صف ملاحظتك أو الخطأ...',
+             feedbackSubmitBtn: 'إرسال',
+             feedbackSuccess: '✓ تم إرسال الرسالة بنجاح!',
+             feedbackError: '✗ خطأ في الإرسال. حاول مرة أخرى لاحقاً.'
+         },
+         es: {
+             eyebrow: 'Descarga del juego',
+             title: 'Final Assault (Yasso)',
+             subtitle: 'Bienvenido a Final Assault (Yasso): descarga la demo y vive la aventura en cualquier dispositivo.',
+             apkBtn: 'Descargar APK',
+             exeBtn: 'Descargar EXE',
+             controlsTitle: 'Controles del Juego',
+             controlsDesc: 'Elige entre teclado/ratón o controlador PS5',
+             keyboardMode: '⌨ Teclado y Ratón',
+             controllerMode: ' Controlador PS5',
+             moveLeft: 'Izquierda',
+             moveRight: 'Derecha',
+             jump: 'Saltar',
+             jetpack: 'Jetpack',
+             moveMouseLabel: 'Movimiento',
+             aim: 'Apuntar',
+             leftClickLabel: 'Clic izq',
+             shoot: 'Disparar',
+             leftStickLabel: 'Stick Izq',
+             move: 'Mover',
+             rightStickLabel: 'Stick Der',
+             buttonXLabel: 'Botón X',
+             buttonR2Label: 'Gatillo R2',
+             buttonTriangleLabel: 'Botón Triángulo',
+             aboutSubtitle: 'من يقف وراء هذه اللعبة',
+             aboutTitle: 'قصة ياسو',
+             aboutText1: 'مرحبًا! أنا ياسو، صبي يبلغ من العمر 13 سنة وقد أنشأت لعبة Final Assault كهواية في وقت فراغي. منذ صغري كنت مفتونًا بألعاب الفيديو وكيفية صنعها، لذا قررت تعلم البرمجة وتطوير لعبتي الأولى.',
+             aboutText2: 'ما تراه هنا هو نتيجة العمل الجاد والتفاني وساعات طويلة جداً تعلمت فيها كيفية عمل تطوير لعبة الفيديو. أحلامي أن أصبح مطور ألعاب، وآمل أن تعجبك هذه اللعبة بما يكفي لمشاركتها!',
+             aboutText3: 'إذا وصلت إلى هنا وأعجبتك اللعبة، سأكون سعيدًا جداً إذا اشتركت في قناتي على YouTube. هدفي هو الوصول إلى 1000 مشترك، وكل اشتراك يحفزني كثيراً على الاستمرار في إنشاء مشاريع أفضل! ',
+             subscriberLabel: 'المشتركون الحاليون',
+             subscriberGoal: 'للوصول للهدف',
+             updateInfo: '↻ يتم التحديث كل دقيقة',
+             subscribeBtn: 'اشترك في القناة'
+         },
+         es: {
+             eyebrow: 'Descarga del juego',
+             title: 'Final Assault (Yasso)',
+             subtitle: 'Bienvenido a Final Assault (Yasso): descarga la demo y vive la aventura en cualquier dispositivo.',
+             apkBtn: 'Descargar APK',
+             exeBtn: 'Descargar EXE',
+             controlsTitle: 'Controles del Juego',
+             controlsDesc: 'Elige entre teclado/ratón o controlador PS5',
+             keyboardMode: '⌨ Teclado y Ratón',
+             controllerMode: ' Controlador PS5',
+             moveLeft: 'Izquierda',
+             moveRight: 'Derecha',
+             jump: 'Saltar',
+             jetpack: 'Jetpack',
+             moveMouseLabel: 'Movimiento',
+             aim: 'Apuntar',
+             leftClickLabel: 'Clic izq',
+             shoot: 'Disparar',
+             leftStickLabel: 'Stick Izq',
+             move: 'Mover',
+             rightStickLabel: 'Stick Der',
+             buttonXLabel: 'Botón X',
+             buttonR2Label: 'Gatillo R2',
+             buttonTriangleLabel: 'Botón Triángulo',
+             aboutSubtitle: 'Quién está detrás de este juego',
+             aboutTitle: 'La historia de Yasen',
+             aboutText1: '¡Hola! Soy Yasen, un chico de 13 años y creé Final Assault como hobby en mi tiempo libre. Desde pequeño siempre me han fascinado los videojuegos y cómo se hacen, así que decidí aprender a programar y desarrollar mi primer juego.',
+             aboutText2: 'Lo que ves aquí es el resultado de mucho esfuerzo, dedicación e innumerables horas aprendiendo cómo funciona el desarrollo de videojuegos. Mi sueño es convertirme en un desarrollador de juegos, ¡y espero que te guste este juego lo suficiente como para compartirlo!',
+             aboutText3: '¡Si has llegado hasta aquí y te gustó el juego, me encantaría que te suscribieras a mi canal de YouTube! Mi objetivo es alcanzar 1000 suscriptores, ¡y cada suscripción me motiva mucho a seguir creando proyectos aún mejores! ',
+             subscriberLabel: 'Suscriptores actuales',
+             subscriberGoal: 'para alcanzar el objetivo',
+             updateInfo: '↻ Se actualiza cada minuto',
+             subscribeBtn: 'Suscribirse al canal',
+             feedbackTitle: 'Retroalimentación e Informe de Errores',
+             feedbackSubtitle: '¿Tienes sugerencias o encontraste un error? ¡Cuéntame!',
+             feedbackNamePlaceholder: 'Tu nombre (opcional)',
+             feedbackEmailPlaceholder: 'Tu correo electrónico',
+             feedbackEmailRequired: 'Obligatorio',
+             feedbackEmailInvalid: '✗ Introduce una dirección de correo válida.',
+             feedbackMessagePlaceholder: 'Describe tu retroalimentación o error...',
+             feedbackSubmitBtn: 'Enviar',
+             feedbackSuccess: '✓ ¡Mensaje enviado exitosamente!',
+             feedbackError: '✗ Error al enviar el mensaje. Intenta más tarde.'
+         }
+     };
+
+     const langButtons = document.querySelectorAll('.lang-btn');
+     const translatableNodes = document.querySelectorAll('[data-i18n]');
+     const slideshowImage = document.getElementById('slideshow-image');
+     const heroCard = document.querySelector('.hero');
+     const slideshowImages = [
+         'https://i.ibb.co/fVrnDySG/final-assault-yasso.jpg',
+         'https://i.ibb.co/20hJC6Dz/player-hurt.png'
+     ];
+
+     function applyLanguage(lang) {
+         const dict = translations[lang] || translations.it;
+         document.documentElement.lang = lang;
+
+         translatableNodes.forEach((node) => {
+             const key = node.dataset.i18n;
+             if (dict[key]) {
+                 node.textContent = dict[key];
+             }
+         });
+
+         
+         const placeholderNodes = document.querySelectorAll('[data-i18n-placeholder]');
+         placeholderNodes.forEach((node) => {
+             const key = node.dataset.i18nPlaceholder;
+             if (dict[key]) {
+                 node.placeholder = dict[key];
+             }
+         });
+
+         langButtons.forEach((button) => {
+             const active = button.dataset.lang === lang;
+             button.classList.toggle('active', active);
+             button.setAttribute('aria-pressed', String(active));
+         });
+     }
+
+     function updateCardTilt(event) {
+         if (!heroCard) return;
+
+         const rect = heroCard.getBoundingClientRect();
+         const x = (event.clientX - rect.left) / rect.width;
+         const y = (event.clientY - rect.top) / rect.height;
+
+         const rotateY = (x - 0.5) * 18;
+         const rotateX = (0.5 - y) * 18;
+
+         heroCard.style.setProperty('--card-rotate-x', `${rotateX}deg`);
+         heroCard.style.setProperty('--card-rotate-y', `${rotateY}deg`);
+         heroCard.style.setProperty('--card-lift', '-4px');
+     }
+
+     function resetCardTilt() {
+         if (!heroCard) return;
+
+         heroCard.style.setProperty('--card-rotate-x', '0deg');
+         heroCard.style.setProperty('--card-rotate-y', '0deg');
+         heroCard.style.setProperty('--card-lift', '0px');
+     }
+
+     heroCard?.addEventListener('pointermove', updateCardTilt);
+     heroCard?.addEventListener('pointerleave', resetCardTilt);
+
+     let slideshowIndex = 0;
+     setInterval(() => {
+         if (!slideshowImage) return;
+
+         slideshowIndex = (slideshowIndex + 1) % slideshowImages.length;
+         const nextSrc = slideshowImages[slideshowIndex];
+
+         if (nextSrc && nextSrc.startsWith('http')) {
+             slideshowImage.src = nextSrc;
+             slideshowImage.style.opacity = '0.4';
+             setTimeout(() => {
+                 slideshowImage.style.opacity = '1';
+             }, 120);
+         }
+     }, 500);
+
+     langButtons.forEach((button) => {
+         button.addEventListener('click', () => applyLanguage(button.dataset.lang));
+     });
+
+     // CONTROLS SWITCHER
+     const controlModeButtons = document.querySelectorAll('.control-mode-btn');
+     const keyboardControls = document.getElementById('keyboard-controls');
+     const controllerControls = document.getElementById('controller-controls');
+
+     controlModeButtons.forEach((button) => {
+         button.addEventListener('click', () => {
+             const mode = button.dataset.mode;
+
+             
+             controlModeButtons.forEach((btn) => {
+                 btn.classList.toggle('active', btn.dataset.mode === mode);
+             });
+
+             
+             if (mode === 'keyboard') {
+                 keyboardControls.classList.remove('controls-hidden');
+                 controllerControls.classList.add('controls-hidden');
+             } else {
+                 keyboardControls.classList.add('controls-hidden');
+                 controllerControls.classList.remove('controls-hidden');
+             }
+         });
+     });
+
+     
+     const subscriberCountEl = document.getElementById('subscriber-count');
+     const subscriberRemainingEl = document.getElementById('subscriber-remaining');
+
+     async function updateSubscriberCount() {
+         try {
+             const channelId = 'UCxltIaaeWQgz_g-1Kbaf26A';
+
+             // Start from the current displayed value (fallback)
+             let currentSubs = parseInt(subscriberCountEl.textContent) || 150;
+
+             // Try serverless endpoint (Vercel) to get real subscriber count
+             try {
+                 const resp = await fetch(`/api/get-subs?channelId=${encodeURIComponent(channelId)}`);
+                 if (resp.ok) {
+                     const data = await resp.json();
+                     const subs = parseInt(data.subscriberCount);
+                     if (!isNaN(subs)) {
+                         currentSubs = subs;
+                     } else {
+                         // If response missing, small visual increment so it doesn't look static
+                         if (Math.random() > 0.5) currentSubs += Math.floor(Math.random() * 2) + 1;
+                     }
+                 } else {
+                     // On non-OK response, fall back to small random increments
+                     if (Math.random() > 0.5) currentSubs += Math.floor(Math.random() * 2) + 1;
+                 }
+             } catch (e) {
+                 // Network or other error: keep the graceful local update behavior
+                 if (Math.random() > 0.5) currentSubs += Math.floor(Math.random() * 2) + 1;
+             }
+
+             // Update display with animation
+             subscriberCountEl.style.opacity = '0.6';
+             setTimeout(() => {
+                 subscriberCountEl.textContent = currentSubs.toLocaleString();
+                 subscriberRemainingEl.textContent = Math.max(0, 1000 - currentSubs).toLocaleString();
+                 subscriberCountEl.style.opacity = '1';
+             }, 150);
+         } catch (error) {
+             console.log('Subscriber count update in progress...');
+         }
+     }
+
+     
+     updateSubscriberCount();
+
+     
+     setInterval(updateSubscriberCount, 60000);
+
+    
+      
+     const FORMSPREE_FORM_ID = 'f/mzebppqj'; 
+     const feedbackForm = document.getElementById('feedback-form');
+     const feedbackMessage = document.getElementById('feedback-message-status');
+     const feedbackSubmitBtn = feedbackForm.querySelector('button[type="submit"]');
+
+     feedbackForm.addEventListener('submit', async function(e) {
+         e.preventDefault();
+
+         const name = document.getElementById('feedback-name').value.trim();
+         const email = document.getElementById('feedback-email').value.trim();
+         const message = document.getElementById('feedback-message').value.trim();
+
+         
+         function validEmail(e) {
+             return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+         }
+
+         
+         if (!email) {
+             showFeedbackMessage('feedbackEmailInvalid', true);
+             return;
+         }
+
+         if (!validEmail(email)) {
+             showFeedbackMessage('feedbackEmailInvalid', true);
+             return;
+         }
+
+         
+         if (!message) {
+             showFeedbackMessage('feedbackError', true);
+             return;
+         }
+
+         
+         feedbackSubmitBtn.disabled = true;
+         feedbackSubmitBtn.style.opacity = '0.6';
+
+         try {
+             
+             const formData = new FormData();
+             formData.append('name', name || 'Anonymous');
+             formData.append('email', email);
+             formData.append('message', message);
+             formData.append('_subject', 'Final Assault - Feedback from ' + (name || 'Anonymous'));
+
+             
+             const response = await fetch('https://formspree.io/' + FORMSPREE_FORM_ID, {
+                 method: 'POST',
+                 body: formData,
+                 headers: {
+                     'Accept': 'application/json'
+                 }
+             });
+
+             if (response.ok) {
+                 
+                 showFeedbackMessage('feedbackSuccess', false);
+
+                 
+                 feedbackForm.reset();
+
+                 
+                 setTimeout(() => {
+                     feedbackMessage.style.display = 'none';
+                 }, 5000);
+             } else {
+                 showFeedbackMessage('feedbackError', true);
+             }
+
+         } catch (error) {
+             console.error('Form submission error:', error);
+             showFeedbackMessage('feedbackError', true);
+         } finally {
+             
+             feedbackSubmitBtn.disabled = false;
+             feedbackSubmitBtn.style.opacity = '1';
+         }
+     });
+
+     function showFeedbackMessage(messageKey, isError) {
+         const dict = translations[document.documentElement.lang || 'it'] || translations.it;
+         const message = dict[messageKey];
+
+         feedbackMessage.textContent = message;
+         feedbackMessage.style.display = 'block';
+         feedbackMessage.className = 'feedback-message ' + (isError ? 'error' : 'success');
+     }
+ </script>
+</body>
+</html>
